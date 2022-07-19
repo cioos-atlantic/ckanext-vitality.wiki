@@ -37,3 +37,12 @@ The following page provides a list of test scenarios to check to make sure the e
 	- **Custom fields**
 - **Will changes to permissions in Neo4j be recognized by the harvester?**
 	- Not by default, have the API call [package_patch()](https://docs.ckan.org/en/2.9/api/#ckan.logic.action.patch.package_patch) for any permission changes made to update the metadata modified date (does not require actual patching, simply calling the API will update the metadata date). This requires an API key to be set up for the form
+
+## Admin Form
+- **Access**
+	- **Does the Google Authorization work for users?**
+- **Permissions**
+	- **Can users only see the datasets they should have access to (either through being an admin or an organization member)**
+- **Editing Permissions**
+	- **Changing permission templates updates the dataset in CKAN**
+	- **Changing permission settings updates the metadata_modified date in CKAN**
