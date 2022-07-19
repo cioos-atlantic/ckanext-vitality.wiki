@@ -36,5 +36,4 @@ The following page provides a list of test scenarios to check to make sure the e
 	- **Update**
 	- **Custom fields**
 - **Will changes to permissions in Neo4j be recognized by the harvester?**
-	- Not by default, have the API call package_patch() for any permission changes made to update the metadata modified date
-	- Requires an API key to be set up for the form
+	- Not by default, have the API call [package_patch()](https://docs.ckan.org/en/2.9/api/#ckan.logic.action.patch.package_patch) for any permission changes made to update the metadata modified date (does not require actual patching, simply calling the API will update the metadata date). This requires an API key to be set up for the form
