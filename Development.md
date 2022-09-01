@@ -70,13 +70,13 @@ are unique
       * There is no direct relationship between a dataset and element node, so the 'Full' template is used as a proxy for determining the elements associated with each dataset
     * The 'Minimal' template of a dataset can see a subset of elements associated with the dataset
 
-* Organization --> Role
+* Organization -[manages_role]-> Role
 
   * One to many
   * By default
-    * Every organization has a member role
+    * Every organization manages its own member role
 
-* Organization --> Dataset
+* Organization -[owns]-> Dataset
 
   * One to many
   * By default
@@ -90,13 +90,20 @@ are unique
     * Users that are members of an organization in CKAN are assigned the 'member' role for that organization
     * The 'public' user is assigned the 'public' role
 
-* Role --> Template
+* Role -[uses_template]-> Template
 
   * Many to many
   * By default
     * The 'admin' role has access to all 'Full' templates
     * The 'member' role has access to 'Full' templates for datasets owned by the organization they are a member of and 'Minimal' templates for other datasets
     * The 'public' role has is limited to the 'Minimal' template for all datasets
+
+* User -[serves]-> Organization
+
+  * Many to many
+  * Used by the Vitality API to determine which users can access the organization's datasets
+  * By default
+    * The 'admin' role serves all organizations
 
 ### Queries
 
@@ -160,9 +167,9 @@ a value if you only require one. For example:
 
     @staticmethod 
 
-    def __get_user_by_username(tx, username):
+    def __get_user(tx, id):
 
-        records = tx.run("MATCH (u:user {username:'"+username+"'}) return u.id as id, u.username as username, u.email as email") 
+        records = tx.run("MATCH (u:user {id:'"+id+"'}) return u") 
   
         for record in records:
 
