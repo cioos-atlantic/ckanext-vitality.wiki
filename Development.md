@@ -56,6 +56,10 @@ are unique
 
 ### Relationships
 
+Relationships connect Neo4j nodes with one another. There are a few relationships that exist
+within the VITALITY plugin. It is recommended that new functionality be worked around these existing relationships
+to avoid extreme clutter.
+
 * Dataset - [has_template] -> Template
 
   * One to many
@@ -176,6 +180,20 @@ a value if you only require one. For example:
             return record
 
         return None
+
+For clarity, it recommended that all transaction functions of a particular type are named similarly
+
+* Creating nodes: `__write_`
+
+* Retrieving nodes or properties: `__read_`
+
+  * If returning a Boolean value can use: `__is_` or `__has_`
+
+* Deleting nodes or properties: `__delete_`
+
+* Deleting relationships: `__detach_`
+
+* Creating relationships between nodes: `__bind__`
 
 # CKAN
 
