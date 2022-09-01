@@ -44,3 +44,18 @@ a value if you only require one. For example:
             return record
 
         return None
+
+# Useful Links
+
+[Writing extensions tutorial](https://docs.ckan.org/en/2.9/extensions/tutorial.html)
+
+* Good place to start as a guide for setting up and working with extensions
+
+[CKAN Action Functions](https://docs.ckan.org/en/2.9/api/index.html#api-reference)
+
+* These can be hooked into and altered in the code
+
+* If doing so, the method must be added to the return value of the `get_actions()` function 
+with the key-value pairing set like so
+
+  * `"package_create" : self.package_create`
