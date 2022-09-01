@@ -3,20 +3,14 @@ The following page provides a list of test scenarios to check to make sure the e
 ## CKAN
 - **Viewing metadata**
 	- **Does CKAN hide metadata from users without permissions granted in Neo4j**
-		- Yes - can be tested by viewing the site in incognito / private browsing
+		- Can be tested by viewing the site in incognito / private browsing
 	- **Does CKAN show metadata from users with permissions granted in Neo4j**
-		- Yes
 - **Harvesting**
 	- **Can datasets with hidden metadata be harvested**
-		- Yes. Though the hidden metadata fields will not be harvested
-	- **Do hidden metadata fields get harvested**
-		- No. Whatever metadata is hidden from the dataset search page will not appear in the harvested dataset
+	- **Are the hidden fields left out of the harvest**
 	- **Can CKAN harvest an XML with hidden metadata**
-		- Untested
-	- **If visibility is updated will the harvesting CKAN change too?**
-		- Yes. Provided the API is called for package_patch first (see _Will changes to permissions in Neo4j be recognized by the harvester?_ under Neo4j)
-	- **If one field is changed, do the rest as well?**
-		- Yes. The harvester checks the metadata modified date to decide whether to reharvest
+	- **If visibility is updated will the harvesting CKAN change too?**under Neo4j)
+		- **If one field is changed, do the rest as well?**
 
 ## Neo4j
 
