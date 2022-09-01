@@ -10,50 +10,93 @@ An overview of Neo4j as a graph database can be [found here](https://neo4j.com/d
 There are 6 varieties of nodes that the plugin uses in Neo4j
 
 * User
-  * Has `name`, `id`, `gid`
+  * Has `name`, `id`, `gid` properties
   * A user is a node that represents a user in CKAN or the admin form. 
   * A user has a name (the username in CKAN), an id (the user id in CKAN), 
 and a gid (the user's Google ID for their Google account that will access
 the form. 
   * The name and id are taken from CKAN, but the gid must currently be
 set manually in Neo4j.
+    * gid can be viewed in settings somewhere
 
 * Role
-  * `name`, `id`
+  * Has `name`, `id` properties
+  * A roles is a node that relates to a set of permissions a user has.
+  * These permissions define which templates a user might be assigned to for a dataset
+  * Default roles include 'admin', 'public', and 'member'
+  * Roles are specific to an organization, except for the 'admin' and 'public' roles which
+are unique
+    * The 'admin' role is for CKAN site admins
+    * The 'public' role is not assigned to a user, but is used for site visitors without a CKAN account
 
 * Template
-  * Has `name`, `id`
+  * Has `name`, `id` properties
   * A template is a node representing a predefined set of accessible metadata elements
   * There are two pre-created templates for every dataset in CKAN, 'Full' and 'Minimal'
     * 'Full' means the template has access to every element of the dataset
     * 'Minimal' means the template only has access to required CKAN variables
 
 * Dataset
-  * Has `name`, `id`, `description`
+  * Has `name`, `id`, `description` properties
   * A dataset is a node that represents a dataset in CKAN
-  * A dataset has a 'name' (the dataset name in CKAN), an 'id' (the dataset id in CKAN), and a description (the dataset description in CKAN)
-  
+  * A dataset has a 'name' (the dataset name in CKAN), an 'id' (the dataset id in CKAN), and a 'description' (the dataset description in CKAN)
+  * Description is used by the Vitality API for users to more easily recognize the datasets they are working with
 
 * Element
-  * Has `name`, `id`
+  * Has `name`, `id` properties
+  * Each element corresponds to a metadata element for a dataset in CKAN, taken from the flattened pkg_dict
+    * For example, the 'extras' element is represented by each of its components, rather than itself as a whole
+  * The name of the metadata element is the field name, including the root path to pkg_dict in CKAN
+    * `name: 'extras/metadata_modified'`
   * Every element only corresponds to one dataset/template. While many share the same name, the individual UUIDs are unique
 
 * Organization
-  * Has `name`, `id`
+  * Has `name`, `id` properties
+  * An organization is a node that represents an associated organization in CKAN
 
 ### Relationships
 
 * Dataset - [has_template] -> Template
 
+  * One to many
+  * By default
+    * Each dataset has a 'Full' template and a 'Minimal' template
+
 * Template - [can_see] -> Element
+
+  * Many to many
+  * By default
+    * The 'Full' template of a dataset can see every element associated with that dataset
+      * There is no direct relationship between a dataset and element node, so the 'Full' template is used as a proxy for determining the elements associated with each dataset
+    * The 'Minimal' template of a dataset can see a subset of elements associated with the dataset
 
 * Organization --> Role
 
+  * One to many
+  * By default
+    * Every organization has a member role
+
 * Organization --> Dataset
 
+  * One to many
+  * By default
+    * An organization owns a dataset if they are assigned as the dataset owner in CKAN
+
 * User - [has_role] -> Role
+ 
+  * Many to many
+  * By default
+    * CKAN users that are admins are assigned the 'admin' role
+    * Users that are members of an organization in CKAN are assigned the 'member' role for that organization
+    * The 'public' user is assigned the 'public' role
 
 * Role --> Template
+
+  * Many to many
+  * By default
+    * The 'admin' role has access to all 'Full' templates
+    * The 'member' role has access to 'Full' templates for datasets owned by the organization they are a member of and 'Minimal' templates for other datasets
+    * The 'public' role has is limited to the 'Minimal' template for all datasets
 
 ### Queries
 
@@ -126,6 +169,22 @@ a value if you only require one. For example:
             return record
 
         return None
+
+# CKAN
+
+### Chained Actions
+
+CKAN allows chaining actions allowing the code to access the pkg_dict before CKAN finishes the task. 
+
+### Command Line Interface
+
+### Updating metadata_modified date
+
+You can have the API call [package_patch](https://docs.ckan.org/en/2.9/api/#ckan.logic.action.patch.package_patch) for any permission changes made to update the metadata modified date (does not require actual patching, simply calling the API will update the metadata date). This requires an API key to be set up for the form
+
+### Deleting datasets
+
+Datasets can be deleted either through the dataset management page, or by pressing the 'clear' button on the associated harvester. To fully clear the dataset from CKAN, it must be purged after deletion. This can be done on the /ckan-admin/config subpage.
 
 # Useful Links
 
