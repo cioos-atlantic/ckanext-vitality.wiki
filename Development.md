@@ -211,6 +211,12 @@ You can have the API call [package_patch](https://docs.ckan.org/en/2.9/api/#ckan
 
 Datasets can be deleted either through the dataset management page, or by pressing the 'clear' button on the associated harvester. To fully clear the dataset from CKAN, it must be purged after deletion. This can be done on the /ckan-admin/config subpage.
 
+### Plugin-Extras
+
+VITALITY uses the plugin_extras field to store user data for Google ID (gid) so that the VITALITY API can link a user's CKAN account to their Google account. The plugin_extras field is a JSON field that is often not accessible unless the 'include_plugin_extras' parameter is passed as true (default is false). The plugin_extras field is meant to be shared with other plugins, so if working with the field ensure to only alter items with the 'vitality' object.
+
+[More details can be found here](https://github.com/ckan/ckan/issues/4147)
+
 # Useful Links
 
 [Writing extensions tutorial](https://docs.ckan.org/en/2.9/extensions/tutorial.html)
