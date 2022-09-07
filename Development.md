@@ -213,9 +213,11 @@ Datasets can be deleted either through the dataset management page, or by pressi
 
 ### Plugin-Extras
 
-VITALITY uses the plugin_extras field to store user data for Google ID (gid) so that the VITALITY API can link a user's CKAN account to their Google account. The plugin_extras field is a JSON field that is often not accessible unless the 'include_plugin_extras' parameter is passed as true (default is false). The plugin_extras field is meant to be shared with other plugins, so if working with the field ensure to only alter items with the 'vitality' object.
+VITALITY uses the plugin_extras field to store user data for Google ID (gid) so that the VITALITY API can link a user's CKAN account to their Google account. The plugin_extras field is a JSON field that is often not accessible unless the 'include_plugin_extras' parameter is passed as true (default is false). The plugin_extras field is meant to be shared with other plugins, so if working with the field ensure to only alter items with the 'vitality' object. The current VITALITY format for the plugin extras field is:
 
-[More details can be found here](https://github.com/ckan/ckan/issues/4147)
+`{'vitality':{'vitality_gid':'123456789'}}`
+
+[More details about the general plugin_extras field can be found in this Git issue post](https://github.com/ckan/ckan/issues/4147)
 
 # Useful Links
 
