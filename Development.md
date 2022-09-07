@@ -216,6 +216,14 @@ For clarity, it recommended that all transaction functions of a particular type 
 
 CKAN allows chaining actions allowing the code to access the pkg_dict before CKAN finishes the task. 
 
+### Template changes
+
+The plugin overwrites /templates/user/edit_user_form.html
+
+A new input field is added to get the gid of the user. The gid is then stored in the plugin_extras field of the user object (see [the section below](https://github.com/cioos-atlantic/ckanext-vitality_prototype/wiki/Development#plugin-extras) for more details on plugin_extras).
+
+Ideally, the file would only alter a subsection of the page (the entry form), however the code doesn't use blocks so there isn't a way to use ckan_extends like other templates. As such, if any other plugins alter this template, it may create conflicts between the two.
+
 ### Command Line Interface
 
 The plugin uses 3 CLI commands to initially seed the database. Future objects will be added directly to Neo4j, but these are required to start it. The commands should be run in order, as some are reliant on nodes created by the others.
