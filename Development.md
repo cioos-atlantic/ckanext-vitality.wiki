@@ -7,7 +7,7 @@ An overview of Neo4j as a graph database can be [found here](https://neo4j.com/d
 
 ### Nodes
 
-There are 6 varieties of nodes that the plugin uses in Neo4j
+Here are the varieties of nodes that the plugin uses in Neo4j
 
 * User
   * Has `name`, `id`, `gid` properties
@@ -18,6 +18,7 @@ the form.
   * The name and id are taken from CKAN, but the gid must currently be
 set manually in Neo4j.
     * gid can be viewed in settings somewhere
+  * Initially seeded into the database with the 'seed_users' CLI command
 
 * Role
   * Has `name`, `id` properties
@@ -28,6 +29,8 @@ set manually in Neo4j.
 are unique
     * The 'admin' role is for CKAN site admins
     * The 'public' role is not assigned to a user, but is used for site visitors without a CKAN account
+  * 'Admin' and 'public' roles are created in the database with the 'seed_users' CLI command
+  * 'Member' roles are created in the database with the 'seed_orgs' CLI command
 
 * Template
   * Has `name`, `id` properties
@@ -35,12 +38,15 @@ are unique
   * There are two pre-created templates for every dataset in CKAN, 'Full' and 'Minimal'
     * 'Full' means the template has access to every element of the dataset
     * 'Minimal' means the template only has access to required CKAN variables
+  * Initially seeded in the database after reindexing search
 
 * Dataset
   * Has `name`, `id`, `description` properties
   * A dataset is a node that represents a dataset in CKAN
   * A dataset has a 'name' (the dataset name in CKAN), an 'id' (the dataset id in CKAN), and a 'description' (the dataset description in CKAN)
   * Description is used by the Vitality API for users to more easily recognize the datasets they are working with
+  * Harvests are stored as packages in CKAN. Check 'type' in the pkg_dict to ensure only datasets are seeded into the database
+  * Initially seeded in the database after reindexing search
 
 * Element
   * Has `name`, `id` properties
@@ -49,10 +55,19 @@ are unique
   * The name of the metadata element is the field name, including the root path to pkg_dict in CKAN
     * `name: 'extras/metadata_modified'`
   * Every element only corresponds to one dataset/template. While many share the same name, the individual UUIDs are unique
+  * Initially seeded in the database after reindexing search
 
 * Organization
   * Has `name`, `id` properties
   * An organization is a node that represents an associated organization in CKAN
+  * Initially seeded into the database with the 'seed_orgs' CLI command
+
+* Groups*
+  * Has `name`, `id` properties
+  * A group is a node that represents an associated group in CKAN
+  * Supported by the database, but not used in the extension itself at this time
+  * Initially seeded into the database with the 'seed_groups' CLI command
+
 
 ### Relationships
 
@@ -202,6 +217,22 @@ For clarity, it recommended that all transaction functions of a particular type 
 CKAN allows chaining actions allowing the code to access the pkg_dict before CKAN finishes the task. 
 
 ### Command Line Interface
+
+The plugin uses 3 CLI commands to initially seed the database. Future objects will be added directly to Neo4j, but these are required to start it. The commands should be run in order, as some are reliant on nodes created by the others.
+
+`vitality seed_users`
+
+`vitality seed_groups`
+
+`vitality seed_orgs`
+
+seed_groups is optional, but seed-users should be run before seed-orgs
+
+To initialize the datasets, templates, and elements into the database the search index should be rebuilt with
+
+`search-index rebuild`
+
+Future datasets will be added to Neo4j automatically.
 
 ### Updating metadata_modified date
 
