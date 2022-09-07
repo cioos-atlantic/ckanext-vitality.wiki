@@ -14,10 +14,11 @@ Here are the varieties of nodes that the plugin uses in Neo4j
   * A user is a node that represents a user in CKAN or the admin form. 
   * A user has a name (the username in CKAN), an id (the user id in CKAN), 
 and a gid (the user's Google ID for their Google account that will access
-the form. 
+the form). 
   * The name and id are taken from CKAN, but the gid must currently be
 set manually in Neo4j.
     * gid can be viewed in settings somewhere
+    * There is currently a branch in development to add the ability to edit gid from CKAN. [The branch can be viewed here](https://github.com/cioos-atlantic/ckanext-vitality_prototype/tree/plugin-extras)
   * Initially seeded into the database with the 'seed_users' CLI command
 
 * Role
