@@ -1,3 +1,7 @@
+# Plugin Overview
+
+The plugin is able to restrict information by hooking into the after_show and after_search and altering the package dictionary (package_dict or pkg_dict) to prevent certain fields from being shown to the user. The plugin uses information stored in the Neo4j graph database to verify user permissions for each dataset in CKAN. For users that have full access the package_dict is returned without modification. For users with a restricted level of access, the metadata elements that are not marked as public are removed from the package_dict before it is returned to the user. 
+
 # Neo4j
 
 Neo4j is the graph database that contains the visibility settings relating 
@@ -212,6 +216,23 @@ For clarity, it recommended that all transaction functions of a particular type 
 * Creating relationships between nodes: `__bind__`
 
 # CKAN
+
+### Changing public/private fields
+
+The fields marked as public are in the constants.py folder in the plugin. By default, anything not listed in this file is marked as restricted. There are a few separate lists in this file.
+
+`DATASET_FIELDS`
+ While the plugin can handle custom fields, it is advised to put any fields that are expected to be in most datasets into this list.
+
+`PUBLIC_FIELDS`
+The fields in this list are the ones that are accessible for any template. To make a field public, add it to this list.
+
+`MINIMUM_FIELDS`
+The fields in this list are required for CKAN to function, unless major alterations are made
+
+To retroactively change field permissions for existing datasets, the change must be made in Neo4j as well. An example fix could be 
+
+`MATCH (f:template {name='Full'})<--(:dataset)-->(m:template {name:'Minimal'})-->(e:element {name:'resource-info'}) create f-[:can_see]->e`
 
 ### Chained Actions
 
