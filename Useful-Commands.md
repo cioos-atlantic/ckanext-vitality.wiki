@@ -28,6 +28,14 @@ export VOL_CKAN_CONFIG=`sudo docker volume inspect docker_ckan_config | jq -r -c
 sudo nano $VOL_CKAN_CONFIG/production.ini
 ``
 
+Create User
+
+`docker exec -it ckan ckan -c /etc/ckan/production.ini user add username`
+
+View all users
+
+`docker exec ckan ckan -c /etc/ckan/production.ini user list`
+
 ### Troubleshooting
 
 View list of harvesters
