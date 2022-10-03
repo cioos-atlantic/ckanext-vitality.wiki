@@ -16,7 +16,17 @@ Seed organizations from CKAN into Neo4j:
 
 Seed datasets and metadata fields into Neo4j & rebuild search index:
 
-`docker exec ckan ckan -c /etc/ckan/production.ini vitality seed-orgs`
+`docker exec ckan ckan -c /etc/ckan/production.ini search-index rebuild`
+
+Access production.ini
+
+``
+export VOL_CKAN_CONFIG=`sudo docker volume inspect docker_ckan_config | jq -r -c '.[] | .Mountpoint'`
+``
+
+``
+sudo nano $VOL_CKAN_CONFIG/production.ini
+``
 
 ### Troubleshooting
 
