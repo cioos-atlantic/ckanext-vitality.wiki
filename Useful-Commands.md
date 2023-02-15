@@ -18,6 +18,10 @@ Seed datasets and metadata fields into Neo4j & rebuild search index:
 
 `docker exec ckan ckan -c /etc/ckan/production.ini search-index rebuild`
 
+Since Neo4j checks for new datasets periodically, please run these commands in succession
+
+If there was a delay after any (in particular seeding of users or seeding of organizations) it may be best to clear the Neo4j graph database and restart the setup 
+
 Access production.ini
 
 ``
