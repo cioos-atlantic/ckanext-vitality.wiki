@@ -14,6 +14,14 @@ Seed organizations from CKAN into Neo4j:
 
 `docker exec ckan ckan -c /etc/ckan/production.ini vitality seed-orgs`
 
+Set all datasets to public visibility:
+
+`docker exec ckan ckan -c /etc/ckan/production.ini vitality set-all-datasets-public`
+
+Set a dataset to private visibility:
+
+`docker exec ckan ckan -c /etc/ckan/production.ini vitality set-dataset-private [dataset_id]`
+
 Seed datasets and metadata fields into Neo4j & rebuild search index:
 
 `docker exec ckan ckan -c /etc/ckan/production.ini search-index rebuild`
