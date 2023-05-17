@@ -14,14 +14,6 @@ Seed organizations from CKAN into Neo4j:
 
 `docker exec ckan ckan -c /etc/ckan/production.ini vitality seed-orgs`
 
-Set all datasets to public visibility:
-
-`docker exec ckan ckan -c /etc/ckan/production.ini vitality set-all-datasets-public`
-
-Set a dataset to private visibility:
-
-`docker exec ckan ckan -c /etc/ckan/production.ini vitality set-dataset-private [dataset_id]`
-
 Seed datasets and metadata fields into Neo4j & rebuild search index:
 
 `docker exec ckan ckan -c /etc/ckan/production.ini search-index rebuild`
@@ -29,6 +21,14 @@ Seed datasets and metadata fields into Neo4j & rebuild search index:
 Since Neo4j checks for new datasets periodically, please run these commands in succession
 
 If there was a delay after any (in particular seeding of users or seeding of organizations) it may be best to clear the Neo4j graph database and restart the setup 
+
+Set all datasets to public visibility:
+
+`docker exec ckan ckan -c /etc/ckan/production.ini vitality set-all-datasets-public`
+
+Set a dataset to private visibility:
+
+`docker exec ckan ckan -c /etc/ckan/production.ini vitality set-dataset-private [dataset_id]`
 
 Access production.ini
 
